@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile - AcrossCampuses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen bg-gradient-to-br from-yellow-50 to-amber-100">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r border-yellow-200 shadow-lg p-6">
+    <h2 class="text-2xl font-bold text-amber-800 mb-6">AcrossCampuses</h2>
+    <nav class="space-y-4">
+      <a href="home.html" class="block text-amber-700 hover:text-amber-900">🏠 Home</a>
+      <a href="profile.html" class="block text-amber-700 hover:text-amber-900">👤 Profile</a>
+      <a href="chat.html" class="block text-amber-700 hover:text-amber-900">💬 Chat</a>
+      <a href="goal.html" class="block text-amber-700 hover:text-amber-900">🎯 GoalMatch</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-10">
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-amber-800 mb-2">🎓 Student Profile</h1>
+      <p class="text-lg text-amber-700">Welcome to your personal dashboard</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="max-w-4xl mx-auto bg-white border-2 border-yellow-200 shadow-xl rounded-xl overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center p-6 md:p-10">
+        <!-- Profile Image -->
+        <div class="flex-shrink-0">
+          <img class="h-32 w-32 rounded-full border-4 border-amber-400 shadow-md" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile Picture">
+        </div>
+        <!-- Basic Info -->
+        <div class="md:ml-8 mt-6 md:mt-0 text-center md:text-left">
+          <h2 class="text-2xl font-bold text-amber-800">John Doe</h2>
+          <button class="mt-2 px-4 py-2 text-sm bg-amber-500 text-white rounded hover:bg-amber-600">✏️ Edit Profile</button>
+        </div>
+      </div>
+
+      <!-- Personal Info -->
+      <div class="px-6 md:px-10 pb-6">
+        <h3 class="text-xl font-semibold text-amber-800 mb-4">📋 Personal Information</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <p class="text-sm text-amber-700 font-medium">Email</p>
+            <p class="text-gray-800">john.doe@university.edu</p>
+          </div>
+          <div>
+            <p class="text-sm text-amber-700 font-medium">University</p>
+            <p class="text-gray-800">University of Technology</p>
+          </div>
+          <div>
+            <p class="text-sm text-amber-700 font-medium">Faculty</p>
+            <p class="text-gray-800">Faculty of Engineering</p>
+          </div>
+          <div>
+            <p class="text-sm text-amber-700 font-medium">Degree</p>
+            <p class="text-gray-800">Undergraduate</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Sections -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 md:p-10 bg-amber-50">
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">⭐ Interests</h3>
+          <p class="text-gray-700">Technology, Robotics, AI, Open Source</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">🎯 Goals</h3>
+          <p class="text-gray-700">Join a research club, publish a paper, find a mentor</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">🛠️ Skills</h3>
+          <ul class="list-disc list-inside text-gray-700">
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>Machine Learning</li>
+            <li>Public Speaking</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">🎨 Hobbies</h3>
+          <p class="text-gray-700">Photography, Chess, Reading Sci-Fi</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">📊 Academic Info</h3>
+          <ul class="list-disc list-inside text-gray-700">
+            <li>GPA: 3.8 / 4.0</li>
+            <li>Completed Courses: Data Structures, Algorithms, AI</li>
+            <li>Certifications: TensorFlow Developer, AWS Cloud</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">🗂️ Portfolio</h3>
+          <ul class="list-disc list-inside text-gray-700">
+            <li><a href="#" class="text-amber-600 hover:underline">GitHub: github.com/johndoe</a></li>
+            <li><a href="#" class="text-amber-600 hover:underline">Personal Website</a></li>
+            <li><a href="#" class="text-amber-600 hover:underline">Medium Articles</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h3 class="text-lg font-semibold text-amber-800 mb-2">🌐 Social & Contact</h3>
+          <ul class="text-gray-700 space-y-1">
+            <li><strong>LinkedIn:</strong> <a href="#" class="text-amber-600 hover:underline">linkedin.com/in/johndoe</a></li>
+            <li><strong>Telegram:</strong> <a href="#" class="text-amber-600 hover:underline">@johndoe</a></li>
+            <li><strong>GitHub:</strong> <a href="#" class="text-amber-600 hover:underline">github.com/johndoe</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
