@@ -3,158 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusConnect</title>
+  <title>White Hat Hacker Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .form-section { display: none; }
-    .form-section.active { display: block; }
+    :root {
+      --bg: #05070d;
+      --panel: rgba(11, 16, 26, 0.85);
+      --line: rgba(41, 255, 198, 0.25);
+      --text: #ccffe9;
+      --muted: #93b3ab;
+      --neon: #29ffc6;
+      --purple: #8f7bff;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, #111d2d 0%, var(--bg) 45%),
+                  radial-gradient(circle at 85% 20%, #162238 0%, var(--bg) 35%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    .grid-overlay::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(41, 255, 198, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 255, 198, 0.05) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: radial-gradient(circle at center, black 20%, transparent 90%);
+      z-index: -1;
+    }
+
+    .terminal-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 0 0 1px rgba(41, 255, 198, 0.08), 0 0 22px rgba(41, 255, 198, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .scanline {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scanline::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(41, 255, 198, 0.1) 50%, transparent 100%);
+      animation: sweep 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100%); }
+    }
+
+    .neon-text {
+      color: var(--neon);
+      text-shadow: 0 0 8px rgba(41, 255, 198, 0.6);
+    }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-yellow-50 to-amber-100">
+<body class="grid-overlay min-h-screen">
+  <div class="max-w-6xl mx-auto px-5 py-10 space-y-8">
 
-  <div class="container mx-auto px-4 py-8">
-    <!-- Logo and description -->
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-amber-800 mb-2">CampusConnect</h1>
-      <p class="text-lg text-amber-700">Connect, Learn, and Grow Together</p>
-    </div>
-
-    <!-- Auth Card -->
-    <div class="max-w-xl mx-auto bg-white border-2 border-yellow-200 shadow-lg rounded-lg">
-      <!-- Dynamic header -->
-      <div id="form-header" class="text-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white rounded-t-lg p-6">
-        <div class="flex justify-center mb-2">
-          <svg id="header-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />
-          </svg>
-        </div>
-        <h2 id="form-title" class="text-2xl font-bold">Welcome Back</h2>
-        <p id="form-desc" class="text-yellow-100">Sign in to your CampusConnect account</p>
+    <header class="terminal-card rounded-2xl p-8 scanline">
+      <p class="text-sm tracking-widest text-cyan-300">AUTHORISED ACCESS • WHITE HAT PROFILE</p>
+      <h1 class="text-4xl md:text-6xl font-bold mt-3 neon-text">ALEX BYTE</h1>
+      <p class="text-lg md:text-xl mt-4 text-slate-300">Ethical Hacker | Penetration Tester | Security Researcher</p>
+      <p class="mt-6 text-slate-400 max-w-2xl">
+        I help organizations detect vulnerabilities before attackers do. Focused on web security, cloud hardening,
+        incident response, and building secure development workflows.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#projects" class="px-5 py-2 rounded-md bg-cyan-400 text-slate-900 font-semibold hover:bg-cyan-300">View Projects</a>
+        <a href="#contact" class="px-5 py-2 rounded-md border border-cyan-300 text-cyan-300 hover:bg-cyan-400/10">Contact</a>
       </div>
+    </header>
 
-      <!-- Sign In -->
-      <div class="p-6">
-        <form id="signin-form" class="form-section active space-y-4">
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Email</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M16 12H8m8 0l-8-8m8 8l-8 8" />
-              </svg>
-              <input type="email" required placeholder="your.email@university.edu"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
+    <section class="grid md:grid-cols-2 gap-6">
+      <article class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ About Me ]</h2>
+        <p class="text-slate-300 leading-relaxed">
+          Certified white hat hacker with 5+ years of practical experience securing production systems.
+          I perform real-world penetration tests, threat modeling, and security audits for startups and enterprises.
+          My mission is to turn security into a business enabler.
+        </p>
+      </article>
 
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Password</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M12 11c1.657 0 3 1.343 3 3v1a3 3 0 11-6 0v-1c0-1.657 1.343-3 3-3z" />
-                <path d="M6 11V9a6 6 0 1112 0v2" />
-              </svg>
-              <input type="password" required placeholder="Enter your password"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
+      <article class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ Core Stack ]</h2>
+        <ul class="grid grid-cols-2 gap-2 text-slate-300 text-sm">
+          <li>• Burp Suite Pro</li>
+          <li>• Nmap & Wireshark</li>
+          <li>• Metasploit</li>
+          <li>• OWASP ZAP</li>
+          <li>• Python & Bash</li>
+          <li>• Kali Linux</li>
+          <li>• SIEM Monitoring</li>
+          <li>• Docker Security</li>
+        </ul>
+      </article>
+    </section>
 
-          <button href="home.html" type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white font-semibold py-2 rounded-md">
-            Sign In
-          </button>
-          <div class="text-center text-amber-700">
-            Don't have an account?
-            <button type="button" onclick="switchForm('signup')" class="text-amber-600 hover:text-amber-800 font-semibold underline">Sign up here</button>
-          </div>
-        </form>
-
-        <!-- Sign Up -->
-        <form id="signup-form" class="form-section space-y-4">
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Full Name</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />
-              </svg>
-              <input type="text" required placeholder="John Doe"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Email</label>
-            <input type="email" required placeholder="your.email@university.edu"
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">University</label>
-            <input type="text" required placeholder="Your University"
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Interests</label>
-            <textarea rows="2" placeholder="Tech, Sports, Research..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Goals</label>
-            <textarea rows="2" placeholder="Grow network, join clubs..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Skills</label>
-            <textarea rows="2" placeholder="Python, Public Speaking..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <!-- 🆕 Upload Document -->
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Upload Proof of Enrollment</label>
-            <input type="file" accept=".pdf,.jpg,.png" required
-              class="block w-full text-sm text-amber-700 file:mr-4 file:py-2 file:px-4
-              file:rounded-md file:border-0 file:text-sm file:font-semibold
-              file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200" />
-            <p class="text-xs text-gray-500 mt-1">Accepted formats: PDF, JPG, PNG. Max 5MB.</p>
-          </div>
-
-          <button href="home.html" type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white font-semibold py-2 rounded-md">
-            Create Account
-          </button>
-          <div class="text-center text-amber-700">
-            Already have an account?
-            <button type="button" onclick="switchForm('signin')" class="text-amber-600 hover:text-amber-800 font-semibold underline">Sign in here</button>
-          </div>
-        </form>
+    <section id="projects" class="terminal-card rounded-xl p-6">
+      <h2 class="text-2xl font-semibold neon-text mb-5">[ Security Projects ]</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
+          <h3 class="font-semibold text-cyan-200">Red Team Simulation</h3>
+          <p class="text-slate-400 text-sm mt-2">Executed controlled attack scenarios and identified privilege escalation paths in hybrid cloud infrastructure.</p>
+        </article>
+        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
+          <h3 class="font-semibold text-cyan-200">Bug Bounty Automation</h3>
+          <p class="text-slate-400 text-sm mt-2">Built a recon automation pipeline that reduced triage time by 60% and improved vulnerability discovery rate.</p>
+        </article>
+        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
+          <h3 class="font-semibold text-cyan-200">Secure SDLC Program</h3>
+          <p class="text-slate-400 text-sm mt-2">Integrated SAST/DAST checks into CI/CD, helping engineering teams resolve critical issues before deployment.</p>
+        </article>
       </div>
-    </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-6">
+      <article class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ Certifications ]</h2>
+        <ul class="space-y-2 text-slate-300">
+          <li>• CEH (Certified Ethical Hacker)</li>
+          <li>• OSCP (Offensive Security Certified Professional)</li>
+          <li>• CompTIA Security+</li>
+          <li>• eJPTv2</li>
+        </ul>
+      </article>
+
+      <article id="contact" class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ Contact ]</h2>
+        <p class="text-slate-300">Email: <span class="text-cyan-300">alex.byte@securemail.com</span></p>
+        <p class="text-slate-300">LinkedIn: <span class="text-cyan-300">linkedin.com/in/alexbyte</span></p>
+        <p class="text-slate-300">GitHub: <span class="text-cyan-300">github.com/alexbyte-sec</span></p>
+        <p class="text-slate-500 text-xs mt-4">Open to freelance pentesting, security consulting, and incident response engagements.</p>
+      </article>
+    </section>
   </div>
-
-  <script>
-    function switchForm(type) {
-      const signinForm = document.getElementById('signin-form');
-      const signupForm = document.getElementById('signup-form');
-      const icon = document.getElementById('header-icon');
-      const title = document.getElementById('form-title');
-      const desc = document.getElementById('form-desc');
-
-      if (type === 'signup') {
-        signinForm.classList.remove('active');
-        signupForm.classList.add('active');
-        title.textContent = 'Join CampusConnect';
-        desc.textContent = 'Create your account and start connecting';
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.042 12.042 0 0112 20.944 12.042 12.042 0 015.84 10.578L12 14z" />`;
-      } else {
-        signupForm.classList.remove('active');
-        signinForm.classList.add('active');
-        title.textContent = 'Welcome Back';
-        desc.textContent = 'Sign in to your CampusConnect account';
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />`;
-      }
-    }
-  </script>
 </body>
 </html>
