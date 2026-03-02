@@ -3,158 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusConnect</title>
+  <title>White Hat Hacker Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .form-section { display: none; }
-    .form-section.active { display: block; }
+    :root {
+      --bg: #05070d;
+      --panel: rgba(11, 16, 26, 0.9);
+      --line: rgba(41, 255, 198, 0.25);
+      --text: #ccffe9;
+      --neon: #29ffc6;
+    }
+    body {
+      background: radial-gradient(circle at 15% 10%, #111d2d 0%, var(--bg) 45%),
+                  radial-gradient(circle at 85% 20%, #162238 0%, var(--bg) 35%), var(--bg);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+    }
+    .grid-overlay::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(41,255,198,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41,255,198,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 20%, transparent 88%);
+      z-index: -1;
+    }
+    .terminal-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 0 0 1px rgba(41,255,198,0.08), 0 0 22px rgba(41,255,198,0.1);
+      backdrop-filter: blur(6px);
+    }
+    .neon-text { color: var(--neon); text-shadow: 0 0 8px rgba(41,255,198,0.6); }
+    .btn { transition: all .2s ease; }
+    .btn:hover { transform: translateY(-1px); }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-yellow-50 to-amber-100">
+<body class="grid-overlay min-h-screen">
+  <div class="max-w-6xl mx-auto px-5 py-10 space-y-8">
 
-  <div class="container mx-auto px-4 py-8">
-    <!-- Logo and description -->
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-amber-800 mb-2">CampusConnect</h1>
-      <p class="text-lg text-amber-700">Connect, Learn, and Grow Together</p>
-    </div>
+    <header class="terminal-card rounded-2xl p-8">
+      <p class="text-sm tracking-widest text-cyan-300">AUTHORIZED ACCESS • WHITE HAT PROFILE</p>
+      <h1 class="text-4xl md:text-6xl font-bold mt-2 neon-text">ALEX BYTE</h1>
+      <p class="text-lg md:text-xl mt-4 text-slate-300">Ethical Hacker | Penetration Tester | Security Researcher</p>
+      <p class="mt-5 text-slate-400 max-w-2xl">
+        I secure systems before attackers can exploit them. I focus on web app pentesting, secure SDLC, and incident response.
+      </p>
+    </header>
 
-    <!-- Auth Card -->
-    <div class="max-w-xl mx-auto bg-white border-2 border-yellow-200 shadow-lg rounded-lg">
-      <!-- Dynamic header -->
-      <div id="form-header" class="text-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white rounded-t-lg p-6">
-        <div class="flex justify-center mb-2">
-          <svg id="header-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />
-          </svg>
+    <section class="grid md:grid-cols-2 gap-6">
+      <article class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ About ]</h2>
+        <p class="text-slate-300">5+ years of hands-on cybersecurity work across startups and enterprise systems. My goal is practical defense, not just reports.</p>
+      </article>
+      <article class="terminal-card rounded-xl p-6">
+        <h2 class="text-xl font-semibold neon-text mb-4">[ Core Stack ]</h2>
+        <ul class="grid grid-cols-2 gap-2 text-slate-300 text-sm">
+          <li>• Burp Suite</li><li>• OWASP ZAP</li>
+          <li>• Nmap</li><li>• Wireshark</li>
+          <li>• Kali Linux</li><li>• Metasploit</li>
+          <li>• Python</li><li>• Bash</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="terminal-card rounded-xl p-6">
+      <h2 class="text-2xl font-semibold neon-text mb-5">[ Mini Game: Phish or Legit? ]</h2>
+      <p class="text-slate-300 mb-4">Choose whether each message is a phishing attempt or legitimate communication.</p>
+
+      <div id="game-box" class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-5">
+        <p class="text-xs tracking-widest text-cyan-300 mb-2">INCOMING MESSAGE</p>
+        <p id="question-text" class="text-slate-200 mb-5"></p>
+        <div class="flex gap-3 flex-wrap">
+          <button id="phish-btn" class="btn px-4 py-2 rounded-md bg-rose-500 text-white font-semibold">Phishing</button>
+          <button id="legit-btn" class="btn px-4 py-2 rounded-md bg-emerald-500 text-slate-900 font-semibold">Legit</button>
+          <button id="next-btn" class="btn px-4 py-2 rounded-md border border-cyan-300 text-cyan-300 hidden">Next</button>
         </div>
-        <h2 id="form-title" class="text-2xl font-bold">Welcome Back</h2>
-        <p id="form-desc" class="text-yellow-100">Sign in to your CampusConnect account</p>
+        <p id="feedback" class="mt-4 text-sm"></p>
+        <p id="score" class="mt-2 text-cyan-200 font-semibold">Score: 0</p>
       </div>
+    </section>
 
-      <!-- Sign In -->
-      <div class="p-6">
-        <form id="signin-form" class="form-section active space-y-4">
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Email</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M16 12H8m8 0l-8-8m8 8l-8 8" />
-              </svg>
-              <input type="email" required placeholder="your.email@university.edu"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Password</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M12 11c1.657 0 3 1.343 3 3v1a3 3 0 11-6 0v-1c0-1.657 1.343-3 3-3z" />
-                <path d="M6 11V9a6 6 0 1112 0v2" />
-              </svg>
-              <input type="password" required placeholder="Enter your password"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
-
-          <button href="home.html" type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white font-semibold py-2 rounded-md">
-            Sign In
-          </button>
-          <div class="text-center text-amber-700">
-            Don't have an account?
-            <button type="button" onclick="switchForm('signup')" class="text-amber-600 hover:text-amber-800 font-semibold underline">Sign up here</button>
-          </div>
-        </form>
-
-        <!-- Sign Up -->
-        <form id="signup-form" class="form-section space-y-4">
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Full Name</label>
-            <div class="relative">
-              <svg class="absolute left-3 top-3 h-4 w-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />
-              </svg>
-              <input type="text" required placeholder="John Doe"
-                class="pl-10 pr-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Email</label>
-            <input type="email" required placeholder="your.email@university.edu"
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">University</label>
-            <input type="text" required placeholder="Your University"
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Interests</label>
-            <textarea rows="2" placeholder="Tech, Sports, Research..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Goals</label>
-            <textarea rows="2" placeholder="Grow network, join clubs..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Skills</label>
-            <textarea rows="2" placeholder="Python, Public Speaking..."
-              class="px-3 py-2 w-full border border-yellow-300 rounded-md focus:border-amber-500 focus:ring-amber-500 outline-none"></textarea>
-          </div>
-
-          <!-- 🆕 Upload Document -->
-          <div>
-            <label class="block text-amber-800 font-medium mb-1">Upload Proof of Enrollment</label>
-            <input type="file" accept=".pdf,.jpg,.png" required
-              class="block w-full text-sm text-amber-700 file:mr-4 file:py-2 file:px-4
-              file:rounded-md file:border-0 file:text-sm file:font-semibold
-              file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200" />
-            <p class="text-xs text-gray-500 mt-1">Accepted formats: PDF, JPG, PNG. Max 5MB.</p>
-          </div>
-
-          <button href="home.html" type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white font-semibold py-2 rounded-md">
-            Create Account
-          </button>
-          <div class="text-center text-amber-700">
-            Already have an account?
-            <button type="button" onclick="switchForm('signin')" class="text-amber-600 hover:text-amber-800 font-semibold underline">Sign in here</button>
-          </div>
-        </form>
-      </div>
-    </div>
+    <section class="terminal-card rounded-xl p-6">
+      <h2 class="text-2xl font-semibold neon-text mb-4">[ Movies for Hackers ]</h2>
+      <p class="text-slate-300 mb-4">Classic cybersecurity and hacking-related movies/documentaries.</p>
+      <ul class="space-y-2 text-cyan-300 underline">
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt3042408/">Who Am I (2014)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt0159784/">Hackers (1995)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt10167230/">Mr. Robot (Series)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt5442430/">Zero Days (2016)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt0133093/">The Matrix (1999)</a></li>
+      </ul>
+    </section>
   </div>
 
   <script>
-    function switchForm(type) {
-      const signinForm = document.getElementById('signin-form');
-      const signupForm = document.getElementById('signup-form');
-      const icon = document.getElementById('header-icon');
-      const title = document.getElementById('form-title');
-      const desc = document.getElementById('form-desc');
-
-      if (type === 'signup') {
-        signinForm.classList.remove('active');
-        signupForm.classList.add('active');
-        title.textContent = 'Join CampusConnect';
-        desc.textContent = 'Create your account and start connecting';
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.042 12.042 0 0112 20.944 12.042 12.042 0 015.84 10.578L12 14z" />`;
-      } else {
-        signupForm.classList.remove('active');
-        signinForm.classList.add('active');
-        title.textContent = 'Welcome Back';
-        desc.textContent = 'Sign in to your CampusConnect account';
-        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9.003 9.003 0 0112 3c2.486 0 4.735.995 6.364 2.636a9 9 0 010 12.728A9 9 0 015.121 17.804z" />`;
+    const questions = [
+      {
+        text: "'Your account is locked. Click http://secure-reset-now-login.com to verify immediately.'",
+        answer: "phish",
+        reason: "Suspicious domain + urgency pressure are strong phishing indicators."
+      },
+      {
+        text: "'Your company IT team scheduled maintenance tonight. No action needed from employees.'",
+        answer: "legit",
+        reason: "No credentials requested and message is informational only."
+      },
+      {
+        text: "'Payroll issue! Send your password so we can fix salary transfer right now.'",
+        answer: "phish",
+        reason: "Legitimate teams never ask for passwords by message."
+      },
+      {
+        text: "'Use your authenticator app code to complete login from your own request.'",
+        answer: "legit",
+        reason: "Normal MFA flow when initiated by the user can be legitimate."
       }
+    ];
+
+    let index = 0;
+    let points = 0;
+
+    const qText = document.getElementById('question-text');
+    const feedback = document.getElementById('feedback');
+    const score = document.getElementById('score');
+    const nextBtn = document.getElementById('next-btn');
+
+    function renderQuestion() {
+      if (index >= questions.length) {
+        qText.textContent = `Game complete. Final score: ${points}/${questions.length}`;
+        feedback.textContent = "Great job! Keep applying zero-trust thinking.";
+        document.getElementById('phish-btn').disabled = true;
+        document.getElementById('legit-btn').disabled = true;
+        nextBtn.classList.add('hidden');
+        return;
+      }
+      qText.textContent = questions[index].text;
+      feedback.textContent = "";
+      nextBtn.classList.add('hidden');
     }
+
+    function answer(choice) {
+      const q = questions[index];
+      if (choice === q.answer) {
+        points += 1;
+        feedback.textContent = `✅ Correct: ${q.reason}`;
+        feedback.className = 'mt-4 text-sm text-emerald-300';
+      } else {
+        feedback.textContent = `❌ Not quite: ${q.reason}`;
+        feedback.className = 'mt-4 text-sm text-rose-300';
+      }
+      score.textContent = `Score: ${points}`;
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('phish-btn').addEventListener('click', () => answer('phish'));
+    document.getElementById('legit-btn').addEventListener('click', () => answer('legit'));
+    nextBtn.addEventListener('click', () => {
+      index += 1;
+      renderQuestion();
+    });
+
+    renderQuestion();
   </script>
 </body>
 </html>
