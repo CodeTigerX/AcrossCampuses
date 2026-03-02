@@ -8,146 +8,166 @@
   <style>
     :root {
       --bg: #05070d;
-      --panel: rgba(11, 16, 26, 0.85);
+      --panel: rgba(11, 16, 26, 0.9);
       --line: rgba(41, 255, 198, 0.25);
       --text: #ccffe9;
-      --muted: #93b3ab;
       --neon: #29ffc6;
-      --purple: #8f7bff;
     }
-
     body {
       background: radial-gradient(circle at 15% 10%, #111d2d 0%, var(--bg) 45%),
-                  radial-gradient(circle at 85% 20%, #162238 0%, var(--bg) 35%),
-                  var(--bg);
+                  radial-gradient(circle at 85% 20%, #162238 0%, var(--bg) 35%), var(--bg);
       color: var(--text);
       font-family: "JetBrains Mono", "Fira Code", monospace;
     }
-
     .grid-overlay::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(41, 255, 198, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(41, 255, 198, 0.05) 1px, transparent 1px);
-      background-size: 45px 45px;
-      mask-image: radial-gradient(circle at center, black 20%, transparent 90%);
+        linear-gradient(to right, rgba(41,255,198,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41,255,198,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 20%, transparent 88%);
       z-index: -1;
     }
-
     .terminal-card {
       background: var(--panel);
       border: 1px solid var(--line);
-      box-shadow: 0 0 0 1px rgba(41, 255, 198, 0.08), 0 0 22px rgba(41, 255, 198, 0.12);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 0 0 1px rgba(41,255,198,0.08), 0 0 22px rgba(41,255,198,0.1);
+      backdrop-filter: blur(6px);
     }
-
-    .scanline {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .scanline::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 0%, rgba(41, 255, 198, 0.1) 50%, transparent 100%);
-      animation: sweep 6s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes sweep {
-      from { transform: translateY(-100%); }
-      to { transform: translateY(100%); }
-    }
-
-    .neon-text {
-      color: var(--neon);
-      text-shadow: 0 0 8px rgba(41, 255, 198, 0.6);
-    }
+    .neon-text { color: var(--neon); text-shadow: 0 0 8px rgba(41,255,198,0.6); }
+    .btn { transition: all .2s ease; }
+    .btn:hover { transform: translateY(-1px); }
   </style>
 </head>
 <body class="grid-overlay min-h-screen">
   <div class="max-w-6xl mx-auto px-5 py-10 space-y-8">
 
-    <header class="terminal-card rounded-2xl p-8 scanline">
-      <p class="text-sm tracking-widest text-cyan-300">AUTHORISED ACCESS • WHITE HAT PROFILE</p>
-      <h1 class="text-4xl md:text-6xl font-bold mt-3 neon-text">ALEX BYTE</h1>
+    <header class="terminal-card rounded-2xl p-8">
+      <p class="text-sm tracking-widest text-cyan-300">AUTHORIZED ACCESS • WHITE HAT PROFILE</p>
+      <h1 class="text-4xl md:text-6xl font-bold mt-2 neon-text">ALEX BYTE</h1>
       <p class="text-lg md:text-xl mt-4 text-slate-300">Ethical Hacker | Penetration Tester | Security Researcher</p>
-      <p class="mt-6 text-slate-400 max-w-2xl">
-        I help organizations detect vulnerabilities before attackers do. Focused on web security, cloud hardening,
-        incident response, and building secure development workflows.
+      <p class="mt-5 text-slate-400 max-w-2xl">
+        I secure systems before attackers can exploit them. I focus on web app pentesting, secure SDLC, and incident response.
       </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#projects" class="px-5 py-2 rounded-md bg-cyan-400 text-slate-900 font-semibold hover:bg-cyan-300">View Projects</a>
-        <a href="#contact" class="px-5 py-2 rounded-md border border-cyan-300 text-cyan-300 hover:bg-cyan-400/10">Contact</a>
-      </div>
     </header>
 
     <section class="grid md:grid-cols-2 gap-6">
       <article class="terminal-card rounded-xl p-6">
-        <h2 class="text-xl font-semibold neon-text mb-4">[ About Me ]</h2>
-        <p class="text-slate-300 leading-relaxed">
-          Certified white hat hacker with 5+ years of practical experience securing production systems.
-          I perform real-world penetration tests, threat modeling, and security audits for startups and enterprises.
-          My mission is to turn security into a business enabler.
-        </p>
+        <h2 class="text-xl font-semibold neon-text mb-4">[ About ]</h2>
+        <p class="text-slate-300">5+ years of hands-on cybersecurity work across startups and enterprise systems. My goal is practical defense, not just reports.</p>
       </article>
-
       <article class="terminal-card rounded-xl p-6">
         <h2 class="text-xl font-semibold neon-text mb-4">[ Core Stack ]</h2>
         <ul class="grid grid-cols-2 gap-2 text-slate-300 text-sm">
-          <li>• Burp Suite Pro</li>
-          <li>• Nmap & Wireshark</li>
-          <li>• Metasploit</li>
-          <li>• OWASP ZAP</li>
-          <li>• Python & Bash</li>
-          <li>• Kali Linux</li>
-          <li>• SIEM Monitoring</li>
-          <li>• Docker Security</li>
+          <li>• Burp Suite</li><li>• OWASP ZAP</li>
+          <li>• Nmap</li><li>• Wireshark</li>
+          <li>• Kali Linux</li><li>• Metasploit</li>
+          <li>• Python</li><li>• Bash</li>
         </ul>
       </article>
     </section>
 
-    <section id="projects" class="terminal-card rounded-xl p-6">
-      <h2 class="text-2xl font-semibold neon-text mb-5">[ Security Projects ]</h2>
-      <div class="grid md:grid-cols-3 gap-4">
-        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
-          <h3 class="font-semibold text-cyan-200">Red Team Simulation</h3>
-          <p class="text-slate-400 text-sm mt-2">Executed controlled attack scenarios and identified privilege escalation paths in hybrid cloud infrastructure.</p>
-        </article>
-        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
-          <h3 class="font-semibold text-cyan-200">Bug Bounty Automation</h3>
-          <p class="text-slate-400 text-sm mt-2">Built a recon automation pipeline that reduced triage time by 60% and improved vulnerability discovery rate.</p>
-        </article>
-        <article class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-4">
-          <h3 class="font-semibold text-cyan-200">Secure SDLC Program</h3>
-          <p class="text-slate-400 text-sm mt-2">Integrated SAST/DAST checks into CI/CD, helping engineering teams resolve critical issues before deployment.</p>
-        </article>
+    <section class="terminal-card rounded-xl p-6">
+      <h2 class="text-2xl font-semibold neon-text mb-5">[ Mini Game: Phish or Legit? ]</h2>
+      <p class="text-slate-300 mb-4">Choose whether each message is a phishing attempt or legitimate communication.</p>
+
+      <div id="game-box" class="bg-slate-900/60 border border-cyan-400/20 rounded-lg p-5">
+        <p class="text-xs tracking-widest text-cyan-300 mb-2">INCOMING MESSAGE</p>
+        <p id="question-text" class="text-slate-200 mb-5"></p>
+        <div class="flex gap-3 flex-wrap">
+          <button id="phish-btn" class="btn px-4 py-2 rounded-md bg-rose-500 text-white font-semibold">Phishing</button>
+          <button id="legit-btn" class="btn px-4 py-2 rounded-md bg-emerald-500 text-slate-900 font-semibold">Legit</button>
+          <button id="next-btn" class="btn px-4 py-2 rounded-md border border-cyan-300 text-cyan-300 hidden">Next</button>
+        </div>
+        <p id="feedback" class="mt-4 text-sm"></p>
+        <p id="score" class="mt-2 text-cyan-200 font-semibold">Score: 0</p>
       </div>
     </section>
 
-    <section class="grid md:grid-cols-2 gap-6">
-      <article class="terminal-card rounded-xl p-6">
-        <h2 class="text-xl font-semibold neon-text mb-4">[ Certifications ]</h2>
-        <ul class="space-y-2 text-slate-300">
-          <li>• CEH (Certified Ethical Hacker)</li>
-          <li>• OSCP (Offensive Security Certified Professional)</li>
-          <li>• CompTIA Security+</li>
-          <li>• eJPTv2</li>
-        </ul>
-      </article>
-
-      <article id="contact" class="terminal-card rounded-xl p-6">
-        <h2 class="text-xl font-semibold neon-text mb-4">[ Contact ]</h2>
-        <p class="text-slate-300">Email: <span class="text-cyan-300">alex.byte@securemail.com</span></p>
-        <p class="text-slate-300">LinkedIn: <span class="text-cyan-300">linkedin.com/in/alexbyte</span></p>
-        <p class="text-slate-300">GitHub: <span class="text-cyan-300">github.com/alexbyte-sec</span></p>
-        <p class="text-slate-500 text-xs mt-4">Open to freelance pentesting, security consulting, and incident response engagements.</p>
-      </article>
+    <section class="terminal-card rounded-xl p-6">
+      <h2 class="text-2xl font-semibold neon-text mb-4">[ Movies for Hackers ]</h2>
+      <p class="text-slate-300 mb-4">Classic cybersecurity and hacking-related movies/documentaries.</p>
+      <ul class="space-y-2 text-cyan-300 underline">
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt3042408/">Who Am I (2014)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt0159784/">Hackers (1995)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt10167230/">Mr. Robot (Series)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt5442430/">Zero Days (2016)</a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://www.imdb.com/title/tt0133093/">The Matrix (1999)</a></li>
+      </ul>
     </section>
   </div>
+
+  <script>
+    const questions = [
+      {
+        text: "'Your account is locked. Click http://secure-reset-now-login.com to verify immediately.'",
+        answer: "phish",
+        reason: "Suspicious domain + urgency pressure are strong phishing indicators."
+      },
+      {
+        text: "'Your company IT team scheduled maintenance tonight. No action needed from employees.'",
+        answer: "legit",
+        reason: "No credentials requested and message is informational only."
+      },
+      {
+        text: "'Payroll issue! Send your password so we can fix salary transfer right now.'",
+        answer: "phish",
+        reason: "Legitimate teams never ask for passwords by message."
+      },
+      {
+        text: "'Use your authenticator app code to complete login from your own request.'",
+        answer: "legit",
+        reason: "Normal MFA flow when initiated by the user can be legitimate."
+      }
+    ];
+
+    let index = 0;
+    let points = 0;
+
+    const qText = document.getElementById('question-text');
+    const feedback = document.getElementById('feedback');
+    const score = document.getElementById('score');
+    const nextBtn = document.getElementById('next-btn');
+
+    function renderQuestion() {
+      if (index >= questions.length) {
+        qText.textContent = `Game complete. Final score: ${points}/${questions.length}`;
+        feedback.textContent = "Great job! Keep applying zero-trust thinking.";
+        document.getElementById('phish-btn').disabled = true;
+        document.getElementById('legit-btn').disabled = true;
+        nextBtn.classList.add('hidden');
+        return;
+      }
+      qText.textContent = questions[index].text;
+      feedback.textContent = "";
+      nextBtn.classList.add('hidden');
+    }
+
+    function answer(choice) {
+      const q = questions[index];
+      if (choice === q.answer) {
+        points += 1;
+        feedback.textContent = `✅ Correct: ${q.reason}`;
+        feedback.className = 'mt-4 text-sm text-emerald-300';
+      } else {
+        feedback.textContent = `❌ Not quite: ${q.reason}`;
+        feedback.className = 'mt-4 text-sm text-rose-300';
+      }
+      score.textContent = `Score: ${points}`;
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('phish-btn').addEventListener('click', () => answer('phish'));
+    document.getElementById('legit-btn').addEventListener('click', () => answer('legit'));
+    nextBtn.addEventListener('click', () => {
+      index += 1;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
 </body>
 </html>
